@@ -60,5 +60,13 @@ Limits (constants at the top of `SamplerEngine.h`): 30 s per recording, 4 keys r
 
 ## Before releasing
 
-Change the company name, bundle ID and manufacturer code in `CMakeLists.txt`. JUCE is dual-licensed: publish your
-source under the AGPLv3, or use a JUCE licence.
+Change the company name, bundle ID and manufacturer code in `CMakeLists.txt`.
+
+## Licence
+
+Copyright (C) 2026 Max Gerlock
+
+Hold Sampler is free software: you can redistribute it and/or modify it under the terms of the
+[GNU Affero General Public License, version 3](LICENSE). It comes with no warranty.
+
+It is built with [JUCE](https://juce.com), used here under the AGPLv3.
