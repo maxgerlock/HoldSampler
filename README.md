@@ -38,16 +38,23 @@ This installs the AU and VST3 into `~/Library/Audio/Plug-Ins`. The standalone ap
 `build/HoldSampler_artefacts/Release/Standalone`.
 
     ctest --test-dir build --output-on-failure             # engine tests
-    auval -v aumu Hld1 Hsmp                                # Apple's AU validation
+    auval -v aumu Hld1 Hsmp                                # Apple's AU validation (instrument)
+    auval -v aumf Hld2 Hsmp                                # the same for the effect
     build/Snapshot_artefacts/Release/Snapshot screenshots  # render the interface to PNGs
 
 ## Getting audio into it
 
-The plugin is an instrument, so it needs both MIDI (to play keys) and audio (to record).
+The plugin needs both audio (to record) and MIDI or clicks on its piano (to play keys). It comes in two versions with
+the same features, and they can open each other's sample sets:
+
+- **Hold Sampler** is listed as an instrument.
+- **Hold Sampler FX** is listed as an effect. Use this one in REAPER, which always mixes a track's audio into the
+  output of an instrument, so you would hear the live input while recording.
 
 - **Standalone:** choose your input under Options > Audio/MIDI Settings.
-- **REAPER:** put it on a track with MIDI input. On a second track, set your mic as the input, arm it, turn
-  monitoring on, and add a send to the sampler track (channels 1/2).
+- **REAPER:** add Hold Sampler FX to a track, set the track's input to your mic, arm it and turn on monitoring. Play it
+  with the mouse or computer keyboard. To use a MIDI keyboard as well, put that on a second track, armed and monitored,
+  with a send to the first.
 - **Logic:** choose the audio source from the Side Chain menu at the top right of the plugin window.
 
 ## Code

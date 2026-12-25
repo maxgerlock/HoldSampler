@@ -22,20 +22,37 @@ juce_add_plugin(HoldSampler
     MICROPHONE_PERMISSION_TEXT "Hold Sampler records your audio input when you hold an empty key."
     COPY_PLUGIN_AFTER_BUILD TRUE)           # Installs into ~/Library/Audio/Plug-Ins
 
-target_sources(HoldSampler PRIVATE
-    Source/SamplerEngine.cpp
-    Source/PluginProcessor.cpp
-    Source/PluginEditor.cpp)
+# The same plugin, listed as an effect. REAPER always mixes a track's audio into the output of an instrument,
+# so there the live input would be heard while recording.
+juce_add_plugin(HoldSamplerFX
+    PRODUCT_NAME "Hold Sampler FX"
+    COMPANY_NAME "HoldSampler"
+    BUNDLE_ID "com.holdsampler.holdsamplerfx"
+    PLUGIN_MANUFACTURER_CODE Hsmp
+    PLUGIN_CODE Hld2
+    FORMATS AU VST3
+    IS_SYNTH FALSE
+    NEEDS_MIDI_INPUT TRUE
+    VST3_CATEGORIES Fx Sampler
+    AU_MAIN_TYPE kAudioUnitType_MusicEffect
+    COPY_PLUGIN_AFTER_BUILD TRUE)
 
-target_compile_definitions(HoldSampler PUBLIC
-    JUCE_WEB_BROWSER=0
-    JUCE_USE_CURL=0
-    JUCE_VST3_CAN_REPLACE_VST2=0)
+foreach(plugin HoldSampler HoldSamplerFX)
+    target_sources(${plugin} PRIVATE
+        Source/SamplerEngine.cpp
+        Source/PluginProcessor.cpp
+        Source/PluginEditor.cpp)
 
-target_link_libraries(HoldSampler
-    PRIVATE juce::juce_audio_utils
-    PUBLIC  juce::juce_recommended_config_flags
-            juce::juce_recommended_warning_flags)
+    target_compile_definitions(${plugin} PUBLIC
+        JUCE_WEB_BROWSER=0
+        JUCE_USE_CURL=0
+        JUCE_VST3_CAN_REPLACE_VST2=0)
+
+    target_link_libraries(${plugin}
+        PRIVATE juce::juce_audio_utils
+        PUBLIC  juce::juce_recommended_config_flags
+                juce::juce_recommended_warning_flags)
+endforeach()
 
 # JUCE signs the plugins but leaves the standalone app only partly signed.
 if(APPLE)

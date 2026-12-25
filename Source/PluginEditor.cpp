@@ -494,7 +494,7 @@ HoldSamplerEditor::HoldSamplerEditor (HoldSamplerProcessor& p)
     look.setColour (juce::ToggleButton::tickColourId, colours::loaded);
     setLookAndFeel (&look);
 
-    title.setText ("Hold Sampler", juce::dontSendNotification);
+    title.setText (JucePlugin_Name, juce::dontSendNotification);
     title.setFont (juce::FontOptions (18.0f, juce::Font::bold));
     selectedKey.setFont (juce::FontOptions (22.0f, juce::Font::bold));
     selectedKey.setColour (juce::Label::textColourId, colours::selected.brighter (0.3f));
@@ -955,7 +955,7 @@ void HoldSamplerEditor::resized()
 
     area.reduce (16, 12);
     auto header = area.removeFromTop (28);
-    title.setBounds (header.removeFromLeft (140));
+    title.setBounds (header.removeFromLeft (160));
     load.setBounds (header.removeFromRight (95));
     header.removeFromRight (8);
     save.setBounds (header.removeFromRight (95));
